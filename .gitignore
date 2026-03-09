@@ -1,0 +1,8 @@
+cat <<EOF > .gitignore
+__pycache__/
+datasets/
+results/
+*.pth
+*.ckpt
+.DS_Store
+EOF
