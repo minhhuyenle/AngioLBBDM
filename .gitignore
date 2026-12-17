@@ -1,8 +1,15 @@
-cat <<EOF > .gitignore
+# Python
 __pycache__/
-datasets/
+*.pyc
+
+# Training outputs and weights
 results/
 *.pth
 *.ckpt
+
+# Image data (keep datasets outside the repo or under data/).
+# Note: do not ignore datasets/, which holds the data-loader code.
+data/
+
+# OS
 .DS_Store
-EOF
