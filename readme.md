@@ -131,7 +131,7 @@ To continue an interrupted run, pass both `--resume_model .../last_model.pth` an
 |---|---|---|
 | Latent space | VQ-f4, 3 channels, 64 × 64 | `model.VQGAN.params` |
 | Diffusion steps | 1000 for training, 200 for sampling (linear) | `model.BB.params.num_timesteps`, `sample_step`, `sample_type` |
-| Loss | L1 noise prediction + SSIM on decoded image | `model.model_type: LBBDM_PL`, `model.BB.params.loss_type` |
+| Loss | L1 noise prediction + 0.15 × SSIM on decoded image | `model.model_type: LBBDM_PL`, `model.BB.params.loss_type`, `model.BB.params.ssim_loss_weight` |
 | U-Net | 128 base channels, multipliers (1, 4, 8), attention at 32/16/8 | `model.BB.params.UNetParams` |
 | Optimizer | Adam, lr 1e-4, β1 = 0.9, no weight decay | `model.BB.optimizer` |
 | LR schedule | ReduceLROnPlateau, factor 0.5, patience 3000, min 5e-7 | `model.BB.lr_scheduler` |
@@ -140,7 +140,6 @@ To continue an interrupted run, pass both `--resume_model .../last_model.pth` an
 | Augmentation | horizontal flip during training | `data.dataset_config.flip` |
 | Epochs | 500 | `training.n_epochs` or `--max_epoch` |
 
-<!-- TODO: document the config key for the SSIM loss weight (lambda) once model/BrownianBridge is uploaded -->
 
 ## Inference
 

@@ -210,6 +210,9 @@ class BBDMRunner(DiffusionBaseRunner):
                 self.writer.add_scalar(f'forward_loss/{stage}', additional_info['forward_loss'], step)
             if additional_info.__contains__('reverse_loss'):
                 self.writer.add_scalar(f'reverse_loss/{stage}', additional_info['reverse_loss'], step)
+            for key in ('latent_loss', 'ssim_loss'):
+                if key in additional_info:
+                    self.writer.add_scalar(f'{key}/{stage}', additional_info[key], step)
         
         return loss
 

@@ -78,7 +78,8 @@ model:
     params:
       mt_type: 'linear' 
       objective: 'grad' 
-      loss_type: 'l1' 
+      loss_type: 'l1'
+      ssim_loss_weight: 0.15
 
       skip_sample: True
       sample_type: 'linear' 
