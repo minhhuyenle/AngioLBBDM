@@ -89,7 +89,7 @@ How the data in the paper was built:
 
 - **Input:** a single BF focal plane (the third z-slice from the bottom), not a projection.
 - **Target:** 8 of 11 confocal z-slices (10 µm apart, ~100 µm total), color-coded by depth with the FIJI [ZstackDepthColorCode](https://github.com/UU-cellbiology/ZstackDepthColorCode) plugin and merged by maximum-intensity projection.
-- **Patches:** 512 × 512 and 768 × 768 crops (the latter resized to 512 × 512), resized to 256 × 256 when loaded. Training pairs were horizontally flipped offline. Train, validation, and test sets come from separate devices.
+- **Patches:** 512 × 512 and 768 × 768 crops (the latter resized to 512 × 512), resized to 256 × 256 when loaded. Training pairs were horizontally flipped offline, and the config also enables horizontal flipping during training (`data.dataset_config.flip: True`). Train, validation, and test sets come from separate devices.
 
 The paired BF/fluorescence dataset will be released on publication.
 
@@ -140,7 +140,8 @@ To continue an interrupted run, pass both `--resume_model .../last_model.pth` an
 | LR schedule | ReduceLROnPlateau, factor 0.5, patience 3000, min 5e-7 | `model.BB.lr_scheduler` |
 | EMA | decay 0.995, from step 30,000 | `model.EMA` |
 | Batch | batch size 8, gradient accumulation 4 | `data.train.batch_size`, `training.accumulate_grad_batches` |
-| Epochs | 500 (template default is 100) | `training.n_epochs` or `--max_epoch` |
+| Augmentation | horizontal flip during training | `data.dataset_config.flip` |
+| Epochs | 500 | `training.n_epochs` or `--max_epoch` |
 
 <!-- TODO: document the config key for the SSIM loss weight (lambda) once model/BrownianBridge is uploaded -->
 

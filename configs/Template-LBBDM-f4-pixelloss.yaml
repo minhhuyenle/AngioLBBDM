@@ -6,7 +6,7 @@ data:
     image_size: 256
     channels: 3
     to_normal: True
-    flip: False
+    flip: True
   train:
     batch_size: 8
     shuffle: True
@@ -113,7 +113,7 @@ model:
 
 runner: "BBDMRunner"
 training:
-  n_epochs: 100
+  n_epochs: 500
   n_steps: 200000
   save_interval: 2
   sample_interval: 2
