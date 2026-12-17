@@ -27,9 +27,9 @@ AngioLBBDM/
 ├── shell/Template-shell.sh     # example commands
 ├── runners/                    # training loop, EMA, checkpointing, sampling
 ├── model/
-│   ├── BrownianBridge/         # Brownian bridge models + U-Net   (not yet uploaded)
+│   ├── BrownianBridge/         # Brownian bridge models + denoising U-Net
 │   └── VQGAN/                  # VQGAN autoencoder (from taming-transformers)
-├── datasets/                   # paired dataset loaders           (not yet uploaded)
+├── datasets/                   # paired dataset loaders
 ├── test.py                     # preprocessing helper: percentile normalization of fluorescence targets
 ├── Register.py, utils.py       # runner/dataset registry and config helpers
 ├── requirements.txt

@@ -4,9 +4,6 @@ import omegaconf.dictconfig
 
 from Register import Registers
 from runners.DiffusionBasedModelRunners.BBDMRunner import BBDMRunner
-from runners.DiffusionBasedModelRunners.VSBBDMRunner import VSBBDMRunner
-from runners.DiffusionBasedModelRunners.BBDMRunnerD import BBDMRunnerD
-from runners.DiffusionBasedModelRunners.BBDMRunner_lora import BBDMRunner_lora
 
 
 def dict2namespace(config):
