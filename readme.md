@@ -168,32 +168,6 @@ sample_to_eval/
 ## Downstream analysis
 
 Layer separation, skeletonization, tangent-guided gap bridging, and morphometrics (vessel area, length, junctions, endpoints) are not part of this repository. Vessel quantification in the paper was based on the iMAP Analyzer.
-<!-- TODO: link the iMAP Analyzer / layer-separation code if released -->
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@article{lee2026angiolbbdm,
-  title   = {Latent Brownian bridge diffusion for depth-aware virtual staining of angiogenic microvasculature in microphysiological systems},
-  author  = {Lee, Jungseub and Le, Minh Huyen and Chung, Yoojin and Pham, Huy Hieu and Jeon, Noo Li},
-  year    = {2026}
-}
-```
-<!-- TODO: update journal, volume and DOI on publication -->
-
-This code builds on BBDM; please also cite:
-
-```bibtex
-@inproceedings{li2023bbdm,
-  title     = {BBDM: Image-to-image translation with Brownian bridge diffusion models},
-  author    = {Li, Bo and Xue, Kaitao and Liu, Bin and Lai, Yu-Kun},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  pages     = {1952--1961},
-  year      = {2023}
-}
-```
 
 ## Acknowledgements
 
