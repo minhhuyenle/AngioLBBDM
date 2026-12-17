@@ -1,11 +1,8 @@
 # AngioLBBDM: Depth-aware virtual staining of angiogenic microvasculature
 
-Official code for **"Latent Brownian bridge diffusion for depth-aware virtual staining of angiogenic microvasculature in microphysiological systems"**
+Code for **"Latent Brownian bridge diffusion for depth-aware virtual staining of angiogenic microvasculature in microphysiological systems"**
 
 Jungseub Lee\*, Minh Huyen Le\*, Yoojin Chung, Huy Hieu Pham, Noo Li Jeon (\*equal contribution)
-
-> [!WARNING]
-> **Code release in progress.** The `model/BrownianBridge/` package (Brownian bridge models and the denoising U-Net) and the `datasets/` package (paired data loaders) have not been uploaded yet, so training and inference will not run until they are added. Pretrained weights and the dataset will be released on publication.
 
 ## Overview
 
