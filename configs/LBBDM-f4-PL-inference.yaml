@@ -1,0 +1,130 @@
+# Inference config for the released multi-color (depth-encoded) LBBDM checkpoint
+# (run LBBDM_PL_full_ssim_cont_500, latest_model_500.pth).
+# Architecture settings must match the checkpoint exactly; only edit the data paths
+# and the "testing" section.
+#
+# python3 main.py --config configs/LBBDM-f4-PL-inference.yaml --sample_to_eval \
+#     --gpu_ids 0 --resume_model path/to/latest_model_500.pth
+
+data:
+  dataset_name: 'angio_inference'      # results go to results/<dataset_name>/LBBDM-f4-PL/
+  dataset_type: 'custom_aligned'
+  dataset_config:
+    dataset_path: 'path/to/your_data'  # needs train/, val/, test/, each with A/ and B/
+    image_size: 256
+    channels: 3
+    to_normal: True
+    flip: False
+    rotate: False
+  train:
+    batch_size: 4
+    shuffle: True
+  val:
+    batch_size: 4
+    shuffle: True
+  test:
+    batch_size: 1                      # 1 = every image is processed (the loader drops incomplete batches)
+
+model:
+  model_name: "LBBDM-f4-PL"
+  model_type: "LBBDM_PL"
+  latent_before_quant_conv: False
+  normalize_latent: False
+  only_load_latent_mean_std: False
+
+  EMA:
+    use_ema: True
+    ema_decay: 0.995
+    update_ema_interval: 8
+    start_ema_step: 30000
+
+  CondStageParams:
+    n_stages: 2
+    in_channels: 3
+    out_channels: 3
+
+  VQGAN:
+    params:
+      ckpt_path:                       # empty: the VQGAN weights are loaded from the model checkpoint
+      embed_dim: 3
+      n_embed: 8192
+      ddconfig:
+        double_z: false
+        z_channels: 3
+        resolution: 256
+        in_channels: 3
+        out_ch: 3
+        ch: 128
+        ch_mult: !!python/tuple
+          - 1
+          - 2
+          - 4
+        num_res_blocks: 2
+        attn_resolutions: [ ]
+        dropout: 0.0
+      lossconfig:
+        target: torch.nn.Identity
+
+  BB:
+    optimizer:
+      weight_decay: 0.000
+      optimizer: 'Adam'
+      lr: 1.e-4
+      beta1: 0.9
+
+    lr_scheduler:
+      factor: 0.5
+      patience: 3000
+      threshold: 0.0001
+      cooldown: 3000
+      min_lr: 5.e-7
+
+    params:
+      mt_type: 'linear'
+      objective: 'grad'
+      loss_type: 'l1'
+
+      skip_sample: True
+      sample_type: 'linear'
+      sample_step: 200
+
+      num_timesteps: 1000
+      eta: 1.0
+      max_var: 1.0
+
+      UNetParams:
+        image_size: 64
+        in_channels: 6
+        model_channels: 128
+        out_channels: 3
+        num_res_blocks: 2
+        attention_resolutions: !!python/tuple
+          - 32
+          - 16
+          - 8
+        channel_mult: !!python/tuple
+          - 1
+          - 4
+          - 8
+        conv_resample: True
+        dims: 2
+        num_heads: 8
+        num_head_channels: 64
+        use_scale_shift_norm: True
+        resblock_updown: True
+        use_spatial_transformer: False
+        context_dim:
+        condition_key: "SpatialRescaler"   # keep: the checkpoint stores this layer (unused; the U-Net is conditioned on z_T)
+
+runner: "BBDMRunner"
+training:
+  n_epochs: 500
+  n_steps: 500000
+  save_interval: 2
+  sample_interval: 2
+  validation_interval: 2
+  accumulate_grad_batches: 4
+
+testing:
+  clip_denoised: False
+  sample_num: 1                        # predictions per image; >1 saves output_0.png, output_1.png, ...
