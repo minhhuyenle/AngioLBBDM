@@ -1134,9 +1134,9 @@ class LatentBrownianBridgeModel(BrownianBridgeModel):
             # ALWAYS use VQGAN here to get the "Structure" of the cell
             x_cond_latent = self.encode(x_cond, cond=True)
             
-        # 3. Get Context (What the UNet pays attention to)
-        # This handles the routing safely (VQGAN vs Rescaler)
-        context = self.get_cond_stage_context(x_cond)
+        # 3. Context: the brightfield latent z_T, concatenated with x_t at the U-Net input.
+        # The released checkpoint was trained this way; the SpatialRescaler output is not used.
+        context = x_cond_latent
         
         return super().forward(x_latent.detach(), x_cond_latent.detach(), context)
 
@@ -1206,8 +1206,8 @@ class LatentBrownianBridgeModel(BrownianBridgeModel):
         # 1. Start Point is ALWAYS VQGAN Latent
         x_cond_latent = self.encode(x_cond, cond=True)
         
-        # 2. Context depends on your config
-        context = self.get_cond_stage_context(x_cond)
+        # 2. Context: the brightfield latent z_T, as in training (see forward)
+        context = x_cond_latent
 
         if sample_mid_step:
             temp, _ = self.p_sample_loop(y=x_cond_latent,

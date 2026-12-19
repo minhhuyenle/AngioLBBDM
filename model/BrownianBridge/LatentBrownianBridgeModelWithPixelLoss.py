@@ -17,7 +17,7 @@ class LatentBrownianBridgeModelWithPixelLoss(LatentBrownianBridgeModel):
         with torch.no_grad():
             x_latent = self.encode(x, cond=False)
             x_cond_latent = self.encode(x_cond, cond=True)
-        context = self.get_cond_stage_context(x_cond)
+        context = x_cond_latent  # brightfield latent z_T, see LatentBrownianBridgeModel.forward
         t = torch.randint(0, self.num_timesteps, (x.shape[0],), device=x.device).long()
         return self.p_losses(x_latent, x_cond_latent, context, t, x0_image=x)
 
