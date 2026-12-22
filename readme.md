@@ -6,13 +6,13 @@ Jungseub Lee\*, Minh Huyen Le\*, Yoojin Chung, Huy Hieu Pham, Noo Li Jeon (\*equ
 
 ## Overview
 
-AngioLBBDM translates a **single label-free brightfield (BF) image** of angiogenic sprouts grown in a microphysiological system (MPS) into a **depth-encoded fluorescence image**, in which each vessel's axial position is encoded as color. Because depth is carried in color, the predicted network can be separated into top and bottom layers before skeletonization, so vessels that cross at different depths are no longer counted as junctions.
+AngioLBBDM translates a **single label-free brightfield (BF) image** of angiogenic sprouts grown in a microphysiological system (MPS) into a **depth-encoded fluorescence image**, in which each vessel's axial position is encoded as color.
 
 The model is a latent Brownian bridge diffusion model (LBBDM) built on [BBDM](https://github.com/xuekt98/BBDM):
 
 - **Latent space.** BF and fluorescence images (256 × 256) are encoded into a 64 × 64 × 3 latent space by a frozen VQGAN (VQ-f4), pretrained and then further trained on our BF and fluorescence images.
 - **Brownian bridge.** A Brownian bridge links the fluorescence latent `z_0` to the brightfield latent `z_T`; a U-Net conditioned on `z_T` learns to reverse it.
-- **Hybrid loss.** An L1 noise-prediction loss in latent space plus an **SSIM loss on the decoded image** (`model_type: LBBDM_PL`), which improves recovery of thin sprouts and junctions.
+- **Hybrid loss.** An L1 drift and noise loss in latent space plus an **SSIM loss on the decoded image** (`model_type: LBBDM_PL`), which improves recovery of thin sprouts and junctions.
 - **Two-stage training.** Pretraining on mixed-quality BF images, then fine-tuning on high-quality images only.
 
 The same code also supports standard single-color virtual staining.
@@ -86,9 +86,7 @@ How the data in the paper was built:
 
 - **Input:** a single BF focal plane (the third z-slice from the bottom), not a projection.
 - **Target:** 8 of 11 confocal z-slices (10 µm apart, ~100 µm total), color-coded by depth with the FIJI [ZstackDepthColorCode](https://github.com/UU-cellbiology/ZstackDepthColorCode) plugin and merged by maximum-intensity projection.
-- **Patches:** 512 × 512 and 768 × 768 crops (the latter resized to 512 × 512), resized to 256 × 256 when loaded. Training pairs were horizontally flipped offline, and the config also enables horizontal flipping during training (`data.dataset_config.flip: True`). Train, validation, and test sets come from separate devices.
-
-The paired BF/fluorescence dataset will be released on publication.
+- **Patches:** 512 × 512 and 768 × 768 crops (the latter resized to 512 × 512), resized to 256 × 256 when loaded. Train, validation, and test sets come from separate culture units.
 
 ## VQGAN checkpoint
 
@@ -102,7 +100,6 @@ model:
 ```
 
 We started from the VQ-f4 checkpoint released with Latent Diffusion ([vq-f4.zip](https://ommer-lab.com/files/latent-diffusion/vq-f4.zip)) and further trained it on our BF and fluorescence images.
-<!-- TODO: add link to the fine-tuned VQGAN checkpoint -->
 
 ## Training
 
@@ -157,9 +154,6 @@ sample_to_eval/
 ├── ground_truth/    # fluorescence targets
 └── 200/             # predictions (folder named after sample_step)
 ```
-
-- `testing.sample_num` sets how many samples are drawn per image (template: 5). With more than one, each image gets its own folder with `output_0.png`, `output_1.png`, …; set it to `1` for a single prediction per image. Use `-s/--seed` to change the random seed.
-- The test loader uses `drop_last=True`, so images that do not fill the last batch are skipped. Set `data.test.batch_size` to a divisor of the test-set size (for example `4` for 228 images) to evaluate every image.
 
 ## Downstream analysis
 
