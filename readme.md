@@ -122,21 +122,8 @@ python3 main.py --config configs/LBBDM-stage2.yaml \
 
 To continue an interrupted run, pass both `--resume_model .../last_model.pth` and `--resume_optim .../last_optim_sche.pth`. For multi-GPU training (DDP), list the GPUs, e.g. `--gpu_ids 0,1`.
 
-### Settings used in the paper
-
-| Setting | Value | Config key |
-|---|---|---|
-| Latent space | VQ-f4, 3 channels, 64 × 64 | `model.VQGAN.params` |
-| Diffusion steps | 1000 for training, 200 for sampling (linear) | `model.BB.params.num_timesteps`, `sample_step`, `sample_type` |
-| Loss | L1 noise prediction + 0.15 × SSIM on decoded image | `model.model_type: LBBDM_PL`, `model.BB.params.loss_type`, `model.BB.params.ssim_loss_weight` |
-| U-Net | 128 base channels, multipliers (1, 4, 8), attention at 32/16/8 | `model.BB.params.UNetParams` |
-| Optimizer | Adam, lr 1e-4, β1 = 0.9, no weight decay | `model.BB.optimizer` |
-| LR schedule | ReduceLROnPlateau, factor 0.5, patience 3000, min 5e-7 | `model.BB.lr_scheduler` |
-| EMA | decay 0.995, from step 30,000 | `model.EMA` |
-| Batch | batch size 8, gradient accumulation 4 | `data.train.batch_size`, `training.accumulate_grad_batches` |
-| Augmentation | horizontal flip during training | `data.dataset_config.flip` |
-| Epochs | 500 | `training.n_epochs` or `--max_epoch` |
-
+### Settings used in the paper: 
+Refer to configs folder
 
 ## Inference
 
